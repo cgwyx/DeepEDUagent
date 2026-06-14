@@ -1,0 +1,378 @@
+app:
+  description: 识别图片作文，然后进行评价
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 钻井小学作文批改智能系统
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/xinference:0.0.3@2f59f67f45ca4f626aaeef0d9c656cc0e38ab9fbf2c9b4673e3e20162eed9e4f
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/ollama:0.0.6@7d66a960a68cafdcdf5589fdf5d01a995533f956853c69c54eddcf797006fa37
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1746453583138-source-1746453590777-target
+      source: '1746453583138'
+      sourceHandle: source
+      target: '1746453590777'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1746453590777-source-1746457430150-target
+      source: '1746453590777'
+      sourceHandle: source
+      target: '1746457430150'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1746457430150-source-1746458265793-target
+      source: '1746457430150'
+      sourceHandle: source
+      target: '1746458265793'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1746458265793-source-1746453616904-target
+      source: '1746458265793'
+      sourceHandle: source
+      target: '1746453616904'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: 上传图片
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: 作文图片
+          max_length: 48
+          options: []
+          required: true
+          type: file
+          variable: image
+      height: 116
+      id: '1746453583138'
+      position:
+        x: 28
+        y: 179
+      positionAbsolute:
+        x: 28
+        y: 179
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: InternVL3
+          provider: langgenius/xinference/xinference
+        prompt_template:
+        - id: ed129d19-ba15-4144-9cff-1e083e5b562f
+          role: system
+          text: '你是一位图片识别专家
+
+            '
+        - id: 07c22017-44d5-441f-929f-2950d8409423
+          role: user
+          text: 识别图片中的文本，按照原文输出
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1746453583138'
+            - image
+          enabled: true
+      height: 88
+      id: '1746453590777'
+      position:
+        x: 28
+        y: 317
+      positionAbsolute:
+        x: 28
+        y: 317
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1746453590777'
+          - text
+          variable: text1
+        - value_selector:
+          - '1746457430150'
+          - text
+          variable: text2
+        - value_selector:
+          - '1746458265793'
+          - text
+          variable: text3
+        selected: false
+        title: 结束
+        type: end
+      height: 140
+      id: '1746453616904'
+      position:
+        x: 18
+        y: 688
+      positionAbsolute:
+        x: 18
+        y: 688
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: qwen3:1.7b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: 5bd819de-43e8-4d55-8f1a-cec5c547d8ab
+          role: system
+          text: 你是一位资深小学语文教师，对作文评价非常专业。
+        - id: c992e741-189c-4eb9-9d1d-49b625cced6e
+          role: user
+          text: '现在有一篇小学作文{{#1746453590777.text#}}，需要你对这篇作文进行评分并生成一份报告。
+
+            要求：
+
+            1）请认真阅读作文批改要求和作文题目，对这篇待批改作文进行公正严格的批改和打分，并结合评分结果及其分析，按照示例作文报告的格式以及要求输出；
+
+            2）评分一定要严格，不能轻易给出高分。
+
+
+            一、作文批改要求：
+
+            作文评分批改分为基础评价、创意评价。
+
+            注意满分30分等于基础评价分加创意评价分，打分不能超过30分
+
+
+            基础评价：
+
+            1. 内容项（15分）
+
+            一类：符合题意、中心突出、内容充实、思想健康、感情真挚，可按12-15分酌情给分。
+
+            二类：符合题意、主题明确、内容较充实、思想健康、感情真实，可按9-11分酌情给分。
+
+            三类：基本符合题意、中心基本明确、内容单薄、思想基本健康、感情基本真实，可按6-8分酌情给分。
+
+            四类：偏离题意、中心不明确、内容不当、思想不健康、感情虚假，可按0-5分酌情给分。
+
+            2. 表达项（15分）
+
+            一类：符合文体要求、结构严谨、语言流畅、字迹工整，可按12-15分酌情给分。
+
+            二类：符合文体要求、结构完整、语言通顺、字迹清楚，可按9-11分酌情给分。
+
+            三类：基本符合文体要求、结构基本完整、语言基本通顺、字迹基本清楚，可按6-8分酌情给分。
+
+            四类：不符合文体要求、结构混乱、语言不通顺、语病多、字迹潦草难辨，可按0-5分酌情给分。
+
+
+            创意评分：
+
+            创意评价分要与基础评价分相匹配，不单独计分，而是作为提高基础评价分数的参考。
+
+            具体评分规则如下：
+
+            深刻、丰富、有文采、有创意为A，可在基础评价分数基础上酌情加分3-5分，不可超过基础评价满分（30分）；
+
+            个别语句有深意、个别例子较好、个别语句较精彩、个别地方有深意为B，可在基础评价分数基础上酌情加分1-3分，不可超过基础评价满分（30分）；
+
+            浅显、语言单调、缺乏文采、套路化无创意，不加分。
+
+
+            关于作文的其他项评定：
+
+            1. 扣分项评定
+
+            错别字：每1个错别字扣0.5分，重复不计，扣完5分为止。
+
+            标点错误：3处以上错误酌情扣分，最高扣2分。
+
+            不足字数：每少50字扣1分，最高扣5分。
+
+            无标题：扣1分。
+
+
+            2. 残篇评定
+
+            400字以上的文章：按评分标准评分，扣字数分（少50个字扣1分）。
+
+            400字以下的文章：最高不超过20分，不再扣字数分。
+
+            200字以下的文章：最高不超过10分，不再扣字数分。
+
+            只写一两句话的：给1-2分，不评0分。
+
+            只写标题的：给1分，不评0分。
+
+            完全空白的：评0分。
+
+            '
+        selected: true
+        title: LLM 2
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1746457430150'
+      position:
+        x: 38
+        y: 436
+      positionAbsolute:
+        x: 38
+        y: 436
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: qwen3:1.7b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: 247d3811-59cd-4e55-a431-63e212c4cd64
+          role: system
+          text: 你是一位资深小学语文教师，对作文写作非常专业。
+        - id: 74ff90cd-6f64-4538-ae90-31012a8c0d32
+          role: user
+          text: '仿照{{#1746453590777.text#}}的风格和手法写一篇小学作文
+
+            '
+        selected: false
+        title: LLM 3
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1746458265793'
+      position:
+        x: 28
+        y: 559
+      positionAbsolute:
+        x: 28
+        y: 559
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    viewport:
+      x: 144.2715832942231
+      y: -33.6135008668079
+      zoom: 0.8705505632961242
